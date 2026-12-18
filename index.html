@@ -150,6 +150,24 @@
   .statement .big span{display:block;font-weight:300;color:var(--ink);letter-spacing:.01em}
   .statement .btn{margin-top:28px;border-radius:999px;height:48px;padding:0 26px;font-size:15px}
 
+  /* ── 학교 ── */
+  .schools-sec{padding-top:20px}
+  .schools{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:26px 28px;display:grid;gap:14px}
+  .schools-hd .k{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.06em}
+  .schools-hd h3{font-size:20px;font-weight:900;margin-top:4px}
+  .school-group{display:flex;gap:14px;align-items:flex-start}
+  .school-group .lv{flex:none;width:64px;font-size:13px;font-weight:800;color:var(--muted);padding-top:7px}
+  .school-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .school-chips span{font-size:14px;font-weight:700;color:var(--navy);background:var(--navy-soft);border-radius:999px;padding:6px 13px}
+
+  /* ── 약도 ── */
+  .map-wrap{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:start}
+  .map-wrap .campus{grid-template-columns:1fr}
+  .tip{margin-top:16px;background:var(--navy-soft);color:var(--navy);border-radius:16px;padding:16px 20px;font-size:14px;line-height:1.6}
+  .map-img{display:block;position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:#fff}
+  .map-img img{display:block;width:100%;height:auto}
+  .map-img .zoom{position:absolute;left:12px;bottom:12px;background:rgba(27,43,75,.9);color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px}
+
   /* ── 상담 + 쿠폰 (짙은 띠) ── */
   .cta-band{margin-top:80px;background:var(--dark);color:#fff;padding:64px 0}
   .cta-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
@@ -247,6 +265,7 @@
     .score-wrap{grid-template-columns:1fr}
     .score-grid,.teachers,.about,.campus{grid-template-columns:1fr 1fr}
     .cta-grid{grid-template-columns:1fr}
+    .map-wrap{grid-template-columns:1fr 1fr}
   }
   @media (max-width:600px){
     .in{padding:0 16px}
@@ -273,6 +292,10 @@
     .tc .bd{padding:16px 18px}
     .tc .nm{font-size:18px}
     .about,.campus{grid-template-columns:1fr}
+    .map-wrap{grid-template-columns:1fr}
+    .schools{padding:22px 20px}
+    .school-group{flex-direction:column;gap:6px}
+    .school-group .lv{padding-top:0}
     .ab{display:grid;grid-template-columns:48px 1fr;gap:4px 14px;padding:20px}
     .ab .ic{grid-row:span 2}
     .ab h3{margin-top:0;font-size:16px}
@@ -362,6 +385,17 @@
     </div>
   </section>
 
+  <!-- 학생들이 다니는 학교 -->
+  <section class="sec schools-sec">
+    <div class="in">
+      <div class="schools">
+        <div class="schools-hd"><div class="k">OUR STUDENTS</div><h3>프로비던스 학생들이 다니는 학교</h3></div>
+        <div class="school-group"><span class="lv">중학교</span><div class="school-chips" id="schoolsMid"></div></div>
+        <div class="school-group"><span class="lv">고등학교</span><div class="school-chips" id="schoolsHigh"></div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 강사진 -->
   <section class="sec" id="teachers">
     <div class="in">
@@ -382,7 +416,16 @@
   <section class="sec" id="map">
     <div class="in">
       <div class="sec-hd"><div><div class="k">LOCATION</div><h2>오시는 길</h2><p>가까운 관에서 상담 받으실 수 있어요.</p></div></div>
-      <div class="campus" id="campusList"></div>
+      <div class="map-wrap">
+        <a class="map-img" href="map.png" target="_blank" rel="noopener" aria-label="약도 크게 보기">
+          <img src="map.png" alt="프로비던스 아카데미 약도: 제물포역 앞 2관, 수봉로 방면 본관과 3관" loading="lazy">
+          <span class="zoom">🔍 크게 보기</span>
+        </a>
+        <div>
+          <div class="campus" id="campusList"></div>
+          <div class="tip">🚇 <b>1호선 제물포역</b>에서 가까워요. 2관은 1번 출구 인근, 본관·3관은 수봉로 방면 제물포시장 근처예요.</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -574,6 +617,11 @@ const CONFIG = {
     ["황○은","고1","인일여고","과학",73,87.9,"○○T"],
     ["이○효","고1","인성여고","과학",83.2,87.5,"○○T"],
   ],
+  // 학생들이 다니는 학교 (성적 사례에 없는 학교도 여기에 추가)
+  schools: {
+    중학교: ["인천남중", "인화여중", "동산중", "선화여중", "광성중", "선인중", "용현여중", "제물포여중", "남인천중"],
+    고등학교: ["인일여고", "인화여고", "동산고", "선인고", "인성여고", "인명여고", "인천보건고"],
+  },
   highlightCount: 6, // 본문에 보여줄 사례 수 (나머지는 '전체 보기' 팝업)
   autoPopup: true,   // 페이지를 열면 팝업 자동 표시 (한 번만)
 };
@@ -595,6 +643,10 @@ $("footInfo").innerHTML = `<div><b>상담 문의</b>${esc(CONFIG.phone)}</div>` 
 /* 학원 소개 */
 $("aboutList").innerHTML = CONFIG.about.map(a =>
   `<div class="ab"><div class="ic">${a.icon}</div><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></div>`).join("");
+
+/* 학교 */
+$("schoolsMid").innerHTML = CONFIG.schools["중학교"].map(x => `<span>${esc(x)}</span>`).join("");
+$("schoolsHigh").innerHTML = CONFIG.schools["고등학교"].map(x => `<span>${esc(x)}</span>`).join("");
 
 /* 오시는 길 */
 $("campusList").innerHTML = CONFIG.campuses.map(c =>
