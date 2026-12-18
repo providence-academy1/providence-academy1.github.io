@@ -620,18 +620,18 @@ $("teacherList").innerHTML = CONFIG.teachers.map(t =>
 const R = CONFIG.results
   .map(([name,grade,school,subj,before,after,teacher]) => ({name,grade,school,subj,before,after,teacher,d:+(after-before).toFixed(1)}))
   .filter(r => typeof r.before === "number" && r.after > r.before)
-  .sort((a,b) => b.d - a.d);
+  .sort((a,b) => b.after - a.after || b.d - a.d);   // 최종 점수 높은 순 (100점이 맨 앞)
 const nUp = new Set(R.map(r=>r.name+r.school)).size;
 const n100 = new Set(R.filter(r=>r.after===100).map(r=>r.name+r.school)).size;
-const maxD = fmt(Math.max(...R.map(r=>r.d)));
+const n90 = new Set(R.filter(r=>r.after>=90).map(r=>r.name+r.school)).size;
 $("statList").innerHTML =
   `<div><span>성적 향상</span><b>${nUp}명</b></div>
    <div><span>100점 달성</span><b class="r">${n100}명</b></div>
-   <div><span>최대 상승</span><b>+${maxD}점</b></div>`;
+   <div><span>90점 이상</span><b>${n90}명</b></div>`;
 $("stats").innerHTML =
   `<div class="stat"><b>${nUp}명</b><span>성적 향상</span></div>
    <div class="stat"><b>${n100}명</b><span>100점 달성</span></div>
-   <div class="stat"><b>+${maxD}</b><span>최대 상승 점수</span></div>`;
+   <div class="stat"><b>${n90}명</b><span>90점 이상</span></div>`;
 const badge = r => `<span class="delta">${r.after===100 ? "100점! " : ""}+${fmt(r.d)}</span>`;
 $("scoreGrid").innerHTML = R.slice(0, CONFIG.highlightCount).map(r =>
   `<div class="sc-card">
