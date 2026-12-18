@@ -101,10 +101,11 @@
   .sc .meta{font-size:13px;color:var(--muted)}
   .sc .nm{font-size:17px;font-weight:600;margin-top:2px}
   .sc .bt{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;padding-top:14px}
-  .sc .from{font-size:14px;color:var(--muted)}
+  .sc .from{font-size:22px;font-weight:500;color:var(--muted);letter-spacing:-.02em;line-height:1.2;margin-bottom:4px}
+  .sc .from small{font-size:14px;margin-left:1px}
   .sc .to{font-size:40px;font-weight:600;line-height:1;letter-spacing:-.04em;color:var(--navy)}
-  .badge{font-size:12px;font-weight:600;padding:4px 8px;border-radius:2px;border:1px solid var(--line-2);color:var(--ink-2);white-space:nowrap}
-  .badge.full{background:var(--navy);border-color:var(--navy);color:#fff}
+  .badge{font-size:13px;font-weight:700;padding:4px 8px;border-radius:2px;border:1px solid var(--red);color:var(--red);white-space:nowrap}
+  .badge.full{background:var(--red);border-color:var(--red);color:#fff}
   .schools{margin-top:28px;display:grid;gap:14px}
   .school-row{display:flex;gap:20px;align-items:baseline}
   .school-row .lv{flex:none;width:72px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
@@ -194,7 +195,7 @@
   .sheet-bd{overflow-y:auto;padding:0 24px;-webkit-overflow-scrolling:touch}
   .sheet-bd .row .t b{font-size:16px}
   .sheet-bd .row .p .s{font-size:16px;font-weight:600;white-space:nowrap}
-  .sheet-bd .row .p .s em{font-style:normal;color:var(--muted);font-weight:400}
+  .sheet-bd .row .p .s em{font-style:normal;color:var(--muted);font-weight:500;font-size:18px}
   .sheet-bd .row .p .badge{display:inline-block;margin-top:4px}
   .sheet-ft{padding:14px 24px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
   .sheet-ft p{font-size:12px;color:var(--muted);margin-bottom:10px;text-align:center}
@@ -204,10 +205,13 @@
   .hero{padding:48px 0 0}
   .hero .in{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
   .hero-text{padding-top:12px}
-  .hero h1{font-size:50px;font-weight:700;line-height:1.22;letter-spacing:-.04em;margin-top:16px;color:var(--navy)}
+  .hero h1{font-size:44px;font-weight:700;line-height:1.22;letter-spacing:-.04em;margin-top:16px;color:var(--navy)}
   .hero h1 em{font-style:normal;font-weight:300;color:var(--ink)}
   .hero .lead{font-size:16px;color:var(--ink-2);margin-top:18px}
-  .coupon{background:var(--navy);color:#fff;padding:26px 28px;margin-top:32px}
+  .hero-text{display:flex;flex-direction:column}
+  .hero-pic{margin-top:28px;height:300px;overflow:hidden}
+  .hero-pic img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+  .coupon{background:var(--navy);color:#fff;padding:24px 28px}
   .coupon .label{color:#C9B08E}
   .cp-row{display:flex;align-items:center;gap:22px;margin-top:8px}
   .coupon .pct{font-size:68px;font-weight:700;line-height:1;letter-spacing:-.04em}
@@ -260,9 +264,12 @@
     .nav-cta{height:36px;padding:0 14px;font-size:13px}
     .hero{padding-top:20px}
     .hero h1{font-size:30px;margin-top:10px}
-    .hero h1 .m{display:none}
+    .hero{padding-top:0}
+    .hero-pic{order:-1;margin:0 -20px 20px;height:190px}
+    .hero-pic img{object-position:center 30%}
     .hero .lead{font-size:14px;margin-top:10px}
     .coupon{padding:18px 20px;margin-top:18px}
+    .sc .from{font-size:18px}
     .cp-row{gap:16px;margin-top:4px}
     .coupon .pct{font-size:52px}
     .coupon p{font-size:13px}
@@ -326,8 +333,9 @@
     <div class="in">
       <div class="hero-text">
         <div class="label">Graduation Event</div>
-        <h1>졸업 축하해요.<br><em>새 학년은</em><br class="m"> 프로비던스에서.</h1>
+        <h1>졸업 축하해요.<br><em>새 학년은</em> 프로비던스에서.</h1>
         <p class="lead">초등부 · 중등부 · 고등부 &nbsp;|&nbsp; 영어 · 수학 · 국어 · 과학 · 사회</p>
+        <figure class="hero-pic"><img src="img/c2-lounge.jpg" alt="프로비던스 아카데미 2관 라운지" fetchpriority="high"></figure>
         <div class="coupon">
           <div class="label">QR Event</div>
           <div class="cp-row"><div class="pct">20<small>%</small></div><p><b>첫 달 수강료 할인</b>QR 찍고 상담 후 등록하면 받을 수 있어요.</p></div>
@@ -646,7 +654,7 @@ const badge = r => r.after === 100 ? `<span class="badge full">+${fmt(r.d)}</spa
 const meta = r => [r.grade, r.school, r.subj].map(esc).join(" · ");
 $("scoreGrid").innerHTML = R.slice(0, CONFIG.highlightCount).map(r => `<div class="sc">
     <div class="meta">${meta(r)}</div><div class="nm">${esc(r.name)}</div>
-    <div class="bt"><div><div class="from">${fmt(r.before)}점 →</div><div class="to">${fmt(r.after)}</div></div>${badge(r)}</div>
+    <div class="bt"><div><div class="from">${fmt(r.before)}<small>점</small> →</div><div class="to">${fmt(r.after)}</div></div>${badge(r)}</div>
   </div>`).join("");
 
 function renderProof(lv) {
