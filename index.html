@@ -169,7 +169,7 @@
   .form-card input:focus,.form-card select:focus,.form-card textarea:focus{border-color:var(--navy);background:#fff}
   .form-card .bad{border-color:var(--red)!important;background:#FFF6F6!important}
   .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .f3{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
   .agree{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
   .agree label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
@@ -286,8 +286,6 @@
     .statement .s1{font-size:14px}
     .cta-band h2{font-size:26px}
     .form-card{padding:20px 18px}
-    .f3{grid-template-columns:1fr 1fr}
-    .f3 label:last-child{grid-column:span 2}
     .bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
          background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
     .bar-in{display:grid;grid-template-columns:1fr 1.7fr;gap:8px}
@@ -417,7 +415,6 @@
             <label>과목
               <select name="subject"><option>수학</option><option>과학</option><option>수학 + 과학</option></select>
             </label>
-            <label>희망 관<select name="campus" id="campusSelect"><option>상관없음</option></select></label>
           </div>
           <label>문의 내용 <small>(선택)</small><textarea name="message" rows="3" maxlength="500" placeholder="궁금한 점이나 상담 희망 시간을 남겨주세요."></textarea></label>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -426,7 +423,7 @@
             <button type="button" class="link" id="privacyBtn">내용 보기</button>
           </div>
           <div class="privacy" id="privacyText" hidden>
-            <b>수집 항목</b> 학생 이름, 학부모 연락처, 학년, 과목, 희망 관, 문의 내용<br>
+            <b>수집 항목</b> 학생 이름, 학부모 연락처, 학년, 과목, 문의 내용<br>
             <b>이용 목적</b> 상담 안내 및 연락<br>
             <b>보관 기간</b> 수집일로부터 1년 후 파기 (등록 시 재원 기간 동안 보관)<br>
             동의를 거부할 수 있으나, 거부 시 온라인 상담 신청이 제한됩니다.
@@ -671,7 +668,6 @@ if (CONFIG.autoPopup && !sessionStorage.getItem("proofSeen")) {
 }
 /* ── 상담 신청 ── */
 const form = $("consultForm"), msg = $("formMsg");
-$("campusSelect").innerHTML = '<option>상관없음</option>' + CONFIG.campuses.map(c => `<option>${esc(c.name)}</option>`).join("");
 $("privacyBtn").onclick = () => { $("privacyText").hidden = !$("privacyText").hidden; };
 form.phone.addEventListener("input", e => {
   const d = e.target.value.replace(/\D/g, "").slice(0, 11);
@@ -699,7 +695,7 @@ form.addEventListener("submit", async e => {
     form.hidden = true; $("formDone").hidden = false;
     $("formDone").scrollIntoView({ behavior: "smooth", block: "center" });
   } catch (err) {
-    msg.textContent = (err.message && /[가-힣]/.test(err.message) ? err.message : "접수 중 문제가 생겼어요. 잠시 후 다시 시도하거나 전화 주세요: " + CONFIG.phone);
+    msg.textContent = (err.message && /[가-힣]/.test(err.message) ? err.message : "접수 중 문제가 생겼어요. 잠시 후 다시 시도하거나 전화 주세요: " + CONFIG.phone + " (오류: " + String(err.message || err).slice(0, 60) + ")");
   } finally { btn.disabled = false; btn.textContent = "상담 신청하기"; }
 });
 </script>
