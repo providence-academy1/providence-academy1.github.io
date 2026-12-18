@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>상담 신청 관리 | 프로비던스 아카데미</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--navy:#1B2B4B;--navy-dark:#111D36;--navy-soft:#EDF1F8;--red:#E3262E;--ink:#16181D;--ink-2:#3A3F4A;--muted:#7A808C;--line:#E7EAF0;--bg:#F2F5F9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all;-webkit-text-size-adjust:100%}
+  button,input,select,textarea{font:inherit}
+  [hidden]{display:none!important}
+  .in{max-width:1100px;margin:0 auto;padding:0 16px}
+
+  /* 로그인 */
+  .login{min-height:100vh;display:grid;place-items:center;padding:20px}
+  .login form{background:#fff;border-radius:22px;padding:34px 28px;width:100%;max-width:380px;box-shadow:0 6px 24px rgba(22,24,29,.06);display:grid;gap:14px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:14px;color:var(--red);letter-spacing:.02em}
+  .logo-mark{width:30px;height:30px;border:2.5px solid var(--red);border-radius:7px;display:grid;place-items:center;font-size:11px}
+  .login h1{font-size:22px;font-weight:900;margin-top:6px}
+  .login p{font-size:13px;color:var(--muted)}
+  input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#FAFBFC;width:100%;outline:none;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{border-color:var(--navy);background:#fff}
+  .btn{height:48px;border:0;border-radius:11px;background:var(--navy);color:#fff;font-weight:800;font-size:15px;cursor:pointer;padding:0 18px}
+  .btn:disabled{opacity:.6}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);height:40px;font-size:14px}
+  .err{color:var(--red);font-size:13px;font-weight:700}
+  .err:empty{display:none}
+
+  /* 상단 */
+  .top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+  .top .in{display:flex;align-items:center;gap:12px;height:60px}
+  .top .logo{color:#fff}.top .logo-mark{border-color:#fff}
+  .top h1{font-size:16px;font-weight:800;margin-left:4px;opacity:.9}
+  .top .sp{flex:1}
+  .top button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:9px;height:36px;padding:0 12px;font-size:13px;font-weight:700;cursor:pointer}
+
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer}
+  .chip b{margin-left:4px;color:var(--muted)}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .chip.on b{color:#C9D3E8}
+  .search{margin-left:auto;max-width:240px;height:40px;padding:8px 12px;font-size:14px}
+  .updated{font-size:12px;color:var(--muted);margin-bottom:10px}
+
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;padding-bottom:40px}
+  .card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(22,24,29,.05);display:grid;gap:10px;border-left:5px solid var(--line)}
+  .card[data-s="신규"]{border-left-color:var(--red)}
+  .card[data-s="상담 예정"]{border-left-color:#F59E0B}
+  .card[data-s="상담 완료"]{border-left-color:#3B82F6}
+  .card[data-s="등록 완료"]{border-left-color:#16A34A}
+  .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .nm{font-size:18px;font-weight:900}
+  .at{font-size:12px;color:var(--muted);margin-top:2px}
+  .new{font-size:11px;font-weight:800;color:#fff;background:var(--red);border-radius:6px;padding:3px 7px;flex:none}
+  .meta{display:flex;flex-wrap:wrap;gap:5px}
+  .meta span{font-size:12px;font-weight:700;background:var(--navy-soft);color:var(--navy);border-radius:6px;padding:3px 8px}
+  .meta span.src{background:var(--bg);color:var(--muted)}
+  .msg{font-size:14px;color:var(--ink-2);background:var(--bg);border-radius:10px;padding:10px 12px;white-space:pre-wrap}
+  .contact{display:flex;gap:6px}
+  .contact a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none}
+  .contact .call{background:var(--navy);color:#fff}
+  .contact .sms{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .row2{display:grid;grid-template-columns:1fr auto;gap:6px}
+  .row2 select,.memo{font-size:14px;padding:9px 10px}
+  .memo{min-height:64px;resize:vertical}
+  .row2 .btn{height:40px;font-size:13px;padding:0 12px}
+  .saved{font-size:12px;color:#16A34A;font-weight:700;min-height:0}
+  .saved:empty{display:none}
+  .empty{text-align:center;color:var(--muted);padding:60px 0;grid-column:1/-1}
+  @media (max-width:600px){
+    .top h1{display:none}
+    .search{margin-left:0;max-width:none;width:100%}
+    .list{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<section class="login" id="loginView">
+  <form id="loginForm">
+    <div class="logo"><span class="logo-mark">PA</span>PROVIDENCE ACADEMY</div>
+    <h1>상담 신청 관리</h1>
+    <p>관리자 비밀번호를 입력하세요.</p>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="비밀번호">
+    <button class="btn" id="loginBtn">로그인</button>
+    <p class="err" id="loginErr"></p>
+  </form>
+</section>
+
+<section id="appView" hidden>
+  <header class="top">
+    <div class="in">
+      <div class="logo"><span class="logo-mark">PA</span></div>
+      <h1>상담 신청 관리</h1>
+      <span class="sp"></span>
+      <button id="refreshBtn">↻ 새로고침</button>
+      <button id="logoutBtn">로그아웃</button>
+    </div>
+  </header>
+  <main class="in">
+    <div class="bar">
+      <div class="chips" id="chips"></div>
+      <input class="search" id="search" placeholder="이름·연락처 검색">
+    </div>
+    <div class="updated" id="updated"></div>
+    <div class="list" id="list"></div>
+  </main>
+</section>
+
+<script>
+/* 상담 신청 서버 주소 (홈페이지 index.html 의 apiUrl 과 같은 주소) */
+const API_URL = "";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ERR = { wrong_password: "비밀번호가 맞지 않아요.", locked: "비밀번호를 여러 번 틀려서 30분간 잠겼어요.",
+              not_configured: "구글 Apps Script 코드에 관리자 비밀번호를 먼저 설정해 주세요.", not_found: "해당 신청을 찾을 수 없어요." };
+let pw = sessionStorage.getItem("pa_pw") || "";
+let rows = [], statuses = [], filter = "전체";
+
+async function api(body) {
+  if (!API_URL) throw new Error("admin/index.html 의 API_URL 이 비어 있어요.");
+  const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ ...body, password: pw }) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(ERR[out.error] || out.error || "오류가 생겼어요.");
+  return out;
+}
+
+async function load() {
+  const out = await api({ action: "list" });
+  rows = out.rows; statuses = out.statuses;
+  $("updated").textContent = "마지막 불러옴: " + new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+  render();
+}
+
+function render() {
+  const counts = { "전체": rows.length };
+  statuses.forEach(s => counts[s] = rows.filter(r => r.status === s).length);
+  $("chips").innerHTML = ["전체", ...statuses].map(s =>
+    `<button class="chip ${s === filter ? "on" : ""}" data-f="${esc(s)}">${esc(s)}<b>${counts[s]}</b></button>`).join("");
+  $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
+
+  const q = $("search").value.trim().replace(/-/g, "");
+  const list = rows.filter(r => (filter === "전체" || r.status === filter) &&
+    (!q || r.name.includes(q) || r.phone.replace(/-/g, "").includes(q)));
+  if (!list.length) { $("list").innerHTML = `<div class="empty">${rows.length ? "조건에 맞는 신청이 없어요." : "아직 상담 신청이 없어요."}</div>`; return; }
+
+  $("list").innerHTML = list.map(r => {
+    const tel = r.phone.replace(/\D/g, "");
+    return `<div class="card" data-s="${esc(r.status)}" data-id="${esc(r.id)}">
+      <div class="hd"><div><div class="nm">${esc(r.name)}</div><div class="at">${esc(r.at)}</div></div>
+        ${r.status === "신규" ? '<span class="new">NEW</span>' : ""}</div>
+      <div class="meta">
+        ${[r.grade, r.subject, r.campus].filter(Boolean).map(v => `<span>${esc(v)}</span>`).join("")}
+        ${r.source ? `<span class="src">${esc(r.source)}</span>` : ""}
+      </div>
+      ${r.message ? `<div class="msg">${esc(r.message)}</div>` : ""}
+      <div class="contact">
+        <a class="call" href="tel:${tel}">📞 ${esc(r.phone)}</a>
+        <a class="sms" href="sms:${tel}">💬 문자</a>
+      </div>
+      <textarea class="memo" maxlength="500" placeholder="메모 (예: 12/20 통화, 21일 방문 예정)">${esc(r.memo)}</textarea>
+      <div class="row2">
+        <select class="st">${statuses.map(s => `<option ${s === r.status ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
+        <button class="btn ghost save">메모 저장</button>
+      </div>
+      <div class="saved"></div>
+    </div>`;
+  }).join("");
+
+  $("list").querySelectorAll(".card").forEach(card => {
+    const id = card.dataset.id, r = rows.find(x => x.id === id), saved = card.querySelector(".saved");
+    const save = async body => {
+      saved.style.color = ""; saved.textContent = "저장 중…";
+      try { await api({ action: "update", id, ...body }); Object.assign(r, body); saved.textContent = "저장됨 ✓";
+            if (body.status) { card.dataset.s = body.status; setTimeout(render, 600); } }
+      catch (e) { saved.style.color = "#E3262E"; saved.textContent = e.message; }
+    };
+    card.querySelector(".st").onchange = e => save({ status: e.target.value });
+    card.querySelector(".save").onclick = () => save({ memo: card.querySelector(".memo").value });
+  });
+}
+
+function showApp(on) { $("loginView").hidden = on; $("appView").hidden = !on; }
+
+$("loginForm").onsubmit = async e => {
+  e.preventDefault();
+  pw = $("pw").value; $("loginErr").textContent = ""; $("loginBtn").disabled = true;
+  try { await load(); sessionStorage.setItem("pa_pw", pw); showApp(true); }
+  catch (err) { $("loginErr").textContent = err.message; }
+  finally { $("loginBtn").disabled = false; }
+};
+$("logoutBtn").onclick = () => { sessionStorage.removeItem("pa_pw"); pw = ""; rows = []; $("pw").value = ""; showApp(false); };
+$("refreshBtn").onclick = () => load().catch(err => alert(err.message));
+$("search").oninput = render;
+
+if (pw) load().then(() => showApp(true)).catch(() => { sessionStorage.removeItem("pa_pw"); showApp(false); });
+</script>
+</body>
+</html>

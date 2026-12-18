@@ -156,7 +156,34 @@
   .cta-band .k{font-size:13px;font-weight:800;color:#FF8A8E;letter-spacing:.06em}
   .cta-band h2{font-size:32px;font-weight:900;line-height:1.3;margin-top:8px}
   .cta-band p.l{color:#B8BDC7;margin-top:10px}
-  .cta-btns{display:grid;gap:10px;margin-top:26px;max-width:420px}
+  .cta-btns{display:grid;gap:10px;margin-top:20px}
+  .cta-grid{align-items:start}
+  .form-card{background:#fff;color:var(--ink);border-radius:20px;padding:24px;margin-top:24px;display:grid;gap:14px}
+  .form-card label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--ink-2)}
+  .form-card label small{font-weight:500;color:var(--muted)}
+  .form-card input,.form-card select,.form-card textarea{font:inherit;font-size:16px;color:var(--ink);width:100%;border:1.5px solid var(--line);
+       border-radius:10px;padding:11px 12px;background:#FAFBFC;outline:none;-webkit-appearance:none;appearance:none}
+  .form-card select{background-image:linear-gradient(45deg,transparent 50%,#7A808C 50%),linear-gradient(135deg,#7A808C 50%,transparent 50%);
+       background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+  .form-card textarea{resize:vertical;min-height:84px}
+  .form-card input:focus,.form-card select:focus,.form-card textarea:focus{border-color:var(--navy);background:#fff}
+  .form-card .bad{border-color:var(--red)!important;background:#FFF6F6!important}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .agree{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+  .agree label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+  .agree input{width:20px;height:20px;padding:0;accent-color:var(--navy);-webkit-appearance:checkbox;appearance:auto;flex:none}
+  .agree b{color:var(--red)}
+  .link{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;flex:none}
+  .privacy{font-size:12px;color:var(--ink-2);background:var(--bg);border-radius:10px;padding:12px 14px;line-height:1.7}
+  .form-card .btn{width:100%}
+  .form-msg{font-size:13px;font-weight:700;color:var(--red);min-height:0;text-align:center}
+  .form-msg:empty{display:none}
+  .done{text-align:center;padding:36px 24px}
+  .done .ok{width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;font-size:28px;font-weight:900;display:grid;place-items:center;margin:0 auto}
+  .done h3{font-size:20px;font-weight:900;margin-top:14px}
+  .done p{font-size:14px;color:var(--ink-2);margin-top:8px}
   .cta-btns .btn{width:100%}
   .cta-band .btn-red{background:var(--red)}.cta-band .btn-red:hover{background:var(--red-dark)}
   .coupon{background:#fff;color:var(--ink);border-radius:20px;padding:30px 28px;text-align:center;position:relative}
@@ -258,6 +285,9 @@
     .hero-btns .btn{font-size:15px;padding:0 10px}
     .statement .s1{font-size:14px}
     .cta-band h2{font-size:26px}
+    .form-card{padding:20px 18px}
+    .f3{grid-template-columns:1fr 1fr}
+    .f3 label:last-child{grid-column:span 2}
     .bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
          background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
     .bar-in{display:grid;grid-template-columns:1fr 1.7fr;gap:8px}
@@ -373,20 +403,42 @@
       <div>
         <div class="k">CONSULTATION</div>
         <h2>지금 상담 신청하고<br>졸업 혜택 받아가세요</h2>
-        <p class="l">상담 신청을 남기시면 원장님이 직접 연락드립니다.</p>
-        <div class="cta-btns">
-          <a class="btn btn-red" id="formBtn" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            1분 상담 신청하기
-          </a>
-          <a class="btn btn-kakao" id="kakaoBtn" target="_blank" rel="noopener" hidden>
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
-            카카오톡으로 문의하기
-          </a>
-          <a class="btn btn-outline-w" id="callBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-            <span id="callText">전화 상담</span>
-          </a>
+        <p class="l">신청을 남기시면 원장님이 직접 연락드립니다.</p>
+
+        <form class="form-card" id="consultForm" novalidate>
+          <div class="f2">
+            <label>학생 이름<input name="name" maxlength="20" autocomplete="off" placeholder="홍길동"></label>
+            <label>학부모 연락처<input name="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"></label>
+          </div>
+          <div class="f3">
+            <label>새 학년
+              <select name="grade"><option value="">선택</option><option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option><option>기타</option></select>
+            </label>
+            <label>과목
+              <select name="subject"><option>수학</option><option>과학</option><option>수학 + 과학</option></select>
+            </label>
+            <label>희망 관<select name="campus" id="campusSelect"><option>상관없음</option></select></label>
+          </div>
+          <label>문의 내용 <small>(선택)</small><textarea name="message" rows="3" maxlength="500" placeholder="궁금한 점이나 상담 희망 시간을 남겨주세요."></textarea></label>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="agree">
+            <label><input type="checkbox" name="consent"> <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다</span></label>
+            <button type="button" class="link" id="privacyBtn">내용 보기</button>
+          </div>
+          <div class="privacy" id="privacyText" hidden>
+            <b>수집 항목</b> 학생 이름, 학부모 연락처, 학년, 과목, 희망 관, 문의 내용<br>
+            <b>이용 목적</b> 상담 안내 및 연락<br>
+            <b>보관 기간</b> 수집일로부터 1년 후 파기 (등록 시 재원 기간 동안 보관)<br>
+            동의를 거부할 수 있으나, 거부 시 온라인 상담 신청이 제한됩니다.
+          </div>
+          <button class="btn btn-red" type="submit" id="submitBtn">상담 신청하기</button>
+          <p class="form-msg" id="formMsg" role="alert"></p>
+        </form>
+
+        <div class="form-card done" id="formDone" hidden>
+          <div class="ok">✓</div>
+          <h3>상담 신청이 접수되었어요</h3>
+          <p>원장님이 곧 연락드릴게요.<br>상담 때 오른쪽(아래) <b>졸업 쿠폰 화면</b>을 보여주세요.</p>
         </div>
       </div>
       <div>
@@ -402,6 +454,16 @@
           <li>신규 등록 원생에 한해 1회 적용됩니다.</li>
           <li>다른 할인과 중복 적용되지 않습니다.</li>
         </ul>
+        <div class="cta-btns">
+          <a class="btn btn-outline-w" id="callBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            <span id="callText">전화 상담</span>
+          </a>
+          <a class="btn btn-kakao" id="kakaoBtn" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+            카카오톡으로 문의하기
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -447,8 +509,9 @@
 <script>
 /* ===== 여기만 수정하면 됩니다 ===== */
 const CONFIG = {
-  // 구글폼 '보내기 > 링크' 주소를 붙여넣기
-  formUrl: "https://forms.gle/여기에_구글폼_링크",
+  // 상담 신청 서버 주소 (Apps Script '웹 앱' 배포 주소, https://script.google.com/macros/s/.../exec)
+  apiUrl: "",
+  source: "졸업식 QR",   // 관리자 페이지의 '유입 경로'에 표시됨 (주소 뒤에 ?from=이름 을 붙이면 그 이름으로 기록)
   // 카카오톡 채널 채팅 주소 (예: https://pf.kakao.com/_xxxxx/chat). 없으면 "" 로 두면 버튼이 숨겨집니다.
   kakaoUrl: "",
   phone: "010-5655-1273",
@@ -525,7 +588,6 @@ const fmt = n => Number.isInteger(n) ? n : n.toFixed(1);
 
 /* 연락처 · 링크 */
 const tel = "tel:" + CONFIG.phone.replace(/-/g, "");
-$("formBtn").href = CONFIG.formUrl;
 $("callBtn").href = tel; $("barCall").href = tel;
 $("callText").textContent = "전화 상담 " + CONFIG.phone;
 $("periodNote").textContent = CONFIG.period;
@@ -607,6 +669,39 @@ if (CONFIG.autoPopup && !sessionStorage.getItem("proofSeen")) {
   sessionStorage.setItem("proofSeen", "1");
   setTimeout(openProof, 700);
 }
+/* ── 상담 신청 ── */
+const form = $("consultForm"), msg = $("formMsg");
+$("campusSelect").innerHTML = '<option>상관없음</option>' + CONFIG.campuses.map(c => `<option>${esc(c.name)}</option>`).join("");
+$("privacyBtn").onclick = () => { $("privacyText").hidden = !$("privacyText").hidden; };
+form.phone.addEventListener("input", e => {
+  const d = e.target.value.replace(/\D/g, "").slice(0, 11);
+  e.target.value = d.length < 4 ? d : d.length < 8 ? d.replace(/(\d{3})(\d+)/, "$1-$2")
+    : d.replace(/(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3").replace(/(\d{3})(\d{4})(\d{1,3})$/, "$1-$2-$3");
+});
+const from = new URLSearchParams(location.search).get("from");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  msg.textContent = "";
+  form.querySelectorAll(".bad").forEach(x => x.classList.remove("bad"));
+  const f = Object.fromEntries(new FormData(form));
+  const fail = (el, t) => { if (el) { el.classList.add("bad"); el.focus(); } msg.textContent = t; };
+  if (!f.name.trim()) return fail(form.name, "학생 이름을 입력해 주세요.");
+  if (!/^01\d{8,9}$/.test(f.phone.replace(/\D/g, ""))) return fail(form.phone, "휴대폰 번호를 확인해 주세요.");
+  if (!f.grade) return fail(form.grade, "학년을 선택해 주세요.");
+  if (!form.consent.checked) return fail(null, "개인정보 수집·이용에 동의해 주세요.");
+  if (!CONFIG.apiUrl) return fail(null, "온라인 신청 준비 중이에요. 전화로 문의해 주세요: " + CONFIG.phone);
+  const btn = $("submitBtn"); btn.disabled = true; btn.textContent = "접수 중…";
+  try {
+    const res = await fetch(CONFIG.apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "submit", ...f, consent: true, source: (from || CONFIG.source).slice(0, 40) }) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || "error");
+    form.hidden = true; $("formDone").hidden = false;
+    $("formDone").scrollIntoView({ behavior: "smooth", block: "center" });
+  } catch (err) {
+    msg.textContent = (err.message && /[가-힣]/.test(err.message) ? err.message : "접수 중 문제가 생겼어요. 잠시 후 다시 시도하거나 전화 주세요: " + CONFIG.phone);
+  } finally { btn.disabled = false; btn.textContent = "상담 신청하기"; }
+});
 </script>
 </body>
 </html>
