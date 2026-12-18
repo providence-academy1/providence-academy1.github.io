@@ -465,7 +465,7 @@
       <button class="x" id="closeProof" aria-label="닫기">×</button>
       <div class="stats" id="stats"></div>
       <p class="stat-note" id="statNote"></p>
-      <div class="list-t">20점 이상 오른 학생</div>
+      <div class="list-t">100점 달성 · 20점 이상 오른 학생</div>
       <div class="tabs"><button class="on" data-lv="고등">고등부</button><button data-lv="중등">중등부</button></div>
     </div>
     <div class="sheet-bd" id="proofList"></div>
@@ -504,10 +504,25 @@ const CONFIG = {
   // 2026 2학기 중간고사 — 엑셀(26년 2학기 시트)에서 계산한 숫자
   stats: [["성적 향상","111명"],["100점","32명"],["1등급","35명"],["20점↑ 상승","27명"]],
   statNote: "2학기 기말고사 점수는 취합 중이에요.",
-  // 20점 이상 오른 사례 (이름은 가운데 글자를 ○ 로) — [학생, 학년, 학교, 과목, 이전점수, 이번점수]
+  // 100점으로 오른 사례 + 20점 이상 오른 사례 (이름은 가운데 글자를 ○ 로) — [학생, 학년, 학교, 과목, 이전점수, 이번점수]
   results: [
     ["장○우","고2","선인고","물리",74.1,100],
     ["장○연","중3","인화여중","수학",77,100],
+    ["한○수","고1","인일여고","국어",83.1,100],
+    ["강○늬","중2","인화여중","수학",86,100],
+    ["박○지","중3","선화여중","수학",86,100],
+    ["황○지","고2","인일여고","영어",86.3,100],
+    ["박○윤","고2","인일여고","영어",86.7,100],
+    ["윤○율","고1","인일여고","국어",87.4,100],
+    ["유○상","고2","선인고","수학",89.2,100],
+    ["최○우","중3","광성중","수학",90,100],
+    ["김○람","중3","광성중","수학",90,100],
+    ["유○련","중2","인화여중","영어",92,100],
+    ["한○원","고1","인성여고","국어",92.5,100],
+    ["양○빈","고2","광성고","영어",92.9,100],
+    ["송○림","중2","인화여중","영어",96,100],
+    ["강○늬","중2","인화여중","영어",96,100],
+    ["이○윤","고1","인일여고","영어",96.6,100],
     ["정○슬","중3","인화여중","수학",48,96],
     ["손○인","고2","인화여고","수학",53.3,94.4],
     ["이○린","중3","관교여중","수학",40,78],
@@ -599,7 +614,7 @@ const R = CONFIG.results
 $("statList").innerHTML = CONFIG.stats.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("") + `<p class="stat-note">※ ${esc(CONFIG.statNote)}</p>`;
 $("stats").innerHTML = CONFIG.stats.map(([k, v]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("");
 $("statNote").textContent = "※ " + CONFIG.statNote;
-const badge = r => r.after === 100 ? `<span class="badge full">+${fmt(r.d)}</span>` : `<span class="badge">+${fmt(r.d)}</span>`;
+const badge = r => `<span class="badge full">+${fmt(r.d)}</span>`;
 const meta = r => [r.grade, r.school, r.subj].map(esc).join(" · ");
 $("scoreGrid").innerHTML = R.slice(0, CONFIG.highlightCount).map(r => `<div class="sc">
     <div class="meta">${meta(r)}</div><div class="nm">${esc(r.name)}</div>
