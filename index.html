@@ -4,111 +4,199 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>프로비던스 아카데미 | 졸업 축하 첫 달 20% 할인</title>
-<meta name="description" content="졸업을 축하합니다! 상담 후 등록하면 첫 달 수강료 20% 할인.">
+<meta name="description" content="졸업을 축하합니다! 상담 후 등록하면 첫 달 수강료 20% 할인. 인천 미추홀구 제물포역 프로비던스 아카데미.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root{
-    --red:#E3262E; --red-dark:#B81D24; --ink:#1B1B1F; --muted:#6B6B75;
-    --line:#ECECEF; --bg:#F7F7F9; --card:#FFFFFF;
+    --red:#E3262E; --red-dark:#C01F26; --red-soft:#FFF0F0;
+    --ink:#16181D; --ink-2:#3A3F4A; --muted:#7A808C; --line:#E7EAF0;
+    --bg:#F2F5F9; --card:#FFFFFF; --dark:#16233F; --dark-2:#22335A;
+    --navy:#1B2B4B; --navy-dark:#111D36; --navy-soft:#EDF1F8;
     --c-main:#2563EB; --c-2:#E3262E; --c-3:#16A34A;
+    --r:22px; --shadow:0 6px 24px rgba(22,24,29,.06);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
   body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-       background:var(--bg);color:var(--ink);line-height:1.55;word-break:keep-all}
-  .wrap{max-width:480px;margin:0 auto;background:var(--card);min-height:100vh;padding-bottom:96px}
+       background:var(--bg);color:var(--ink);line-height:1.55;word-break:keep-all;letter-spacing:-.01em}
   a{color:inherit;text-decoration:none}
+  button{font:inherit}
+  .in{max-width:1120px;margin:0 auto;padding:0 20px}
+  [hidden]{display:none!important}
 
-  /* 상단 */
-  .hero{background:var(--red);color:#fff;padding:28px 24px 32px;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;
-       background:rgba(255,255,255,.08)}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;font-size:15px}
-  .brand-mark{width:34px;height:34px;border:2px solid #fff;border-radius:6px;display:grid;place-items:center;
-       font-size:13px;font-weight:900;letter-spacing:0}
-  .badge{display:inline-block;margin-top:26px;background:#fff;color:var(--red);font-weight:800;font-size:13px;
-       padding:5px 12px;border-radius:999px}
-  .hero h1{font-size:30px;line-height:1.3;margin-top:12px;font-weight:900}
-  .hero h1 .big{font-size:54px;display:block;line-height:1.1;margin-top:4px}
-  .hero p{margin-top:12px;font-size:15px;opacity:.92}
+  /* ── 상단 메뉴 ── */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .in{display:flex;align-items:center;height:64px;gap:28px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:15px;letter-spacing:.02em;color:var(--red)}
+  .logo-mark{width:32px;height:32px;border:2.5px solid var(--red);border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:900}
+  .menu{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:600;color:var(--ink-2)}
+  .menu a:hover{color:var(--red)}
+  .nav-cta{background:var(--navy);color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px}
 
-  section{padding:28px 24px;border-bottom:8px solid var(--bg)}
-  h2{font-size:19px;font-weight:800;margin-bottom:14px}
+  /* ── 상단 이벤트 띠 ── */
+  .topbar{background:var(--navy-dark);color:#fff;font-size:13px;text-align:center;padding:9px 16px;font-weight:600}
+  .topbar b{color:#FF8A8E}
 
-  /* 소개 */
-  .points{list-style:none;display:grid;gap:10px}
-  .points li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
-  .points .n{flex:none;width:24px;height:24px;border-radius:50%;background:#FDE8E9;color:var(--red);
-       font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px}
+  /* ── 히어로 ── */
+  .hero{padding:28px 0 0}
+  .hero-card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+  .hero-tabs{display:flex;gap:4px;padding:14px 18px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .hero-tabs span{font-size:13px;font-weight:700;padding:9px 16px;border-radius:10px 10px 0 0;color:var(--muted);white-space:nowrap}
+  .hero-tabs span.on{background:var(--navy);color:#fff}
+  .hero-body{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;padding:40px 44px 44px;align-items:center}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+  .hero h1{font-size:44px;line-height:1.22;font-weight:900;margin-top:10px;letter-spacing:-.03em}
+  .hero h1 em{font-style:normal;color:var(--navy);box-shadow:inset 0 -10px 0 #FFD9DA}
+  .hero .lead{margin-top:14px;font-size:16px;color:var(--ink-2)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+  .tags span{font-size:13px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#FAFBFC}
+  .hero-btns{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+
+  .promo{position:relative;background:linear-gradient(135deg,#2A4374 0%,#14213D 100%);color:#fff;border-radius:18px;padding:34px 32px;overflow:hidden;min-height:300px;
+         display:flex;flex-direction:column;justify-content:center}
+  .promo::before,.promo::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+  .promo::before{width:260px;height:260px;right:-80px;top:-90px}
+  .promo::after{width:160px;height:160px;right:40px;bottom:-90px}
+  .promo .cap{position:relative;display:inline-block;align-self:flex-start;background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+  .promo h2{position:relative;font-size:26px;font-weight:800;margin-top:18px;line-height:1.35}
+  .promo .big{position:relative;font-size:76px;font-weight:900;line-height:1;letter-spacing:-.04em;margin-top:6px}
+  .promo .big small{font-size:30px;font-weight:800;margin-left:4px}
+  .promo p{position:relative;font-size:14px;opacity:.9;margin-top:14px}
+  .promo .cap-emoji{position:absolute;right:26px;top:24px;font-size:54px;opacity:.95}
+
+  .hero-foot{display:flex;flex-wrap:wrap;gap:6px 22px;background:var(--dark-2);color:#C9CDD5;font-size:13px;padding:12px 44px}
+  .hero-foot b{color:#fff;margin-right:6px}
+
+  /* ── 공통 섹션 ── */
+  .sec{padding:72px 0 0}
+  .sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
+  .sec-hd .k{font-size:13px;font-weight:800;color:var(--red);letter-spacing:.06em}
+  .sec-hd h2{font-size:30px;font-weight:900;line-height:1.3;margin-top:6px;letter-spacing:-.02em}
+  .sec-hd p{font-size:15px;color:var(--muted);margin-top:6px}
+  .more{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink-2);
+        border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer}
+  .more:hover{border-color:var(--ink)}
 
   /* 버튼 */
-  .cta{display:grid;gap:10px}
-  .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:12px;
-       font-size:16px;font-weight:800;border:0;cursor:pointer;width:100%}
-  .btn-primary{background:var(--red);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:12px;
+       font-size:16px;font-weight:800;border:0;cursor:pointer}
+  .btn svg{width:19px;height:19px;flex:none}
+  .btn-red{background:var(--navy);color:#fff}.btn-red:hover{background:var(--navy-dark)}
+  .btn-dark{background:var(--ink);color:#fff}
   .btn-kakao{background:#FEE500;color:#191600}
-  .btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-  .btn svg{width:20px;height:20px;flex:none}
-  .hint{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-white{background:#fff;color:var(--ink)}
+  .btn-outline-w{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
 
-  /* 캠퍼스 */
-  .campus{display:grid;gap:10px}
-  .c{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center}
-  .dot{flex:none;width:12px;height:12px;border-radius:50%}
-  .c .info{flex:1;min-width:0}
-  .c .name{font-weight:800;font-size:15px}
-  .c .name small{font-weight:700;font-size:12px;color:var(--muted);margin-left:4px}
-  .c .addr{font-size:13px;color:var(--muted);margin-top:2px}
-  .c .go{flex:none;font-size:13px;font-weight:800;color:var(--ink);background:var(--bg);
-       padding:8px 10px;border-radius:8px;white-space:nowrap}
+  /* ── 성적 하이라이트 ── */
+  .score-wrap{display:grid;grid-template-columns:340px 1fr;gap:16px}
+  .score-lead{background:var(--dark);color:#fff;border-radius:var(--r);padding:32px 28px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .score-lead::after{content:"🏆";position:absolute;right:-6px;bottom:-14px;font-size:120px;opacity:.14}
+  .score-lead .k{font-size:13px;font-weight:700;color:#FF8A8E}
+  .score-lead h3{font-size:24px;font-weight:900;line-height:1.35;margin-top:8px}
+  .stat-list{display:grid;gap:10px;margin-top:22px}
+  .stat-list div{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
+  .stat-list span{font-size:14px;color:#B8BDC7;font-weight:600}
+  .stat-list b{font-size:28px;font-weight:900}
+  .stat-list b.r{color:#FF6B70}
+  .score-lead .btn{margin-top:auto;align-self:flex-start}
+  .score-lead .spacer{height:22px}
+  .score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .sc-card{background:#fff;border-radius:18px;padding:20px 20px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .sc-card .meta{font-size:12px;font-weight:600;color:var(--muted)}
+  .sc-card .nm{font-size:17px;font-weight:800;margin-top:3px}
+  .sc-card .nm small{font-size:12px;color:var(--muted);font-weight:700;margin-left:5px}
+  .sc-card .sc{margin-top:auto;padding-top:16px;display:flex;align-items:flex-end;justify-content:space-between}
+  .sc-card .from{font-size:15px;color:var(--muted);font-weight:700}
+  .sc-card .to{font-size:32px;font-weight:900;line-height:1;letter-spacing:-.03em}
+  .delta{display:inline-block;font-size:12px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--red);color:#fff;white-space:nowrap}
 
-  /* 쿠폰 */
-  .coupon{border:2px dashed var(--red);border-radius:16px;padding:22px 20px;text-align:center;position:relative;background:#FFF7F7}
-  .coupon .t{font-size:13px;font-weight:800;color:var(--red);letter-spacing:.08em}
-  .coupon .v{font-size:40px;font-weight:900;color:var(--red);line-height:1.2;margin:6px 0}
-  .coupon .d{font-size:14px}
-  .coupon .s{font-size:12px;color:var(--muted);margin-top:10px}
-  .notes{list-style:none;margin-top:14px;font-size:12px;color:var(--muted);display:grid;gap:4px}
+  /* ── 강사진 ── */
+  .teachers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tc{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+  .tc .ph{aspect-ratio:4/3.2;display:grid;place-items:end center;position:relative;overflow:hidden}
+  .tc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tc .ph .ini{font-size:64px;font-weight:900;color:rgba(255,255,255,.95);margin-bottom:22%;letter-spacing:-.04em;position:relative}
+  .tc .ph svg{position:absolute;bottom:0;width:62%;height:auto;opacity:.22}
+  .tc .bd{padding:20px 22px 24px}
+  .tc .nm{font-size:20px;font-weight:900}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:7px;background:var(--bg);color:var(--ink-2)}
+  .chip.sub{background:var(--navy);color:#fff}
+  .tc .intro{font-size:14px;color:var(--muted);margin-top:10px}
+
+  /* ── 학원 소개 ── */
+  .about{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ab{background:#fff;border-radius:var(--r);padding:28px 26px;box-shadow:var(--shadow)}
+  .ab .ic{width:48px;height:48px;border-radius:14px;background:var(--navy-soft);display:grid;place-items:center;font-size:24px}
+  .ab h3{font-size:18px;font-weight:800;margin-top:16px}
+  .ab p{font-size:14px;color:var(--muted);margin-top:6px}
+
+  /* ── 오시는 길 ── */
+  .campus{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .c{background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .c .top{display:flex;align-items:center;gap:8px}
+  .c .dot{width:10px;height:10px;border-radius:50%}
+  .c .name{font-size:19px;font-weight:900}
+  .c .tag{font-size:12px;font-weight:700;color:var(--muted);background:var(--bg);padding:3px 8px;border-radius:6px}
+  .c .addr{font-size:14px;color:var(--ink-2);margin-top:10px;flex:1}
+  .c .go{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:10px;background:var(--bg);font-size:14px;font-weight:800}
+  .c .go:hover{background:#E6EAF0}
+
+  /* ── 큰 타이포 ── */
+  .statement{padding:96px 0 0;text-align:center}
+  .statement .s1{font-size:16px;font-weight:600;color:var(--muted)}
+  .statement .big{font-size:76px;font-weight:900;line-height:1.05;color:var(--navy);letter-spacing:-.02em;margin-top:14px}
+  .statement .big span{display:block;font-weight:300;color:var(--ink);letter-spacing:.01em}
+  .statement .btn{margin-top:28px;border-radius:999px;height:48px;padding:0 26px;font-size:15px}
+
+  /* ── 상담 + 쿠폰 (짙은 띠) ── */
+  .cta-band{margin-top:80px;background:var(--dark);color:#fff;padding:64px 0}
+  .cta-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  .cta-band .k{font-size:13px;font-weight:800;color:#FF8A8E;letter-spacing:.06em}
+  .cta-band h2{font-size:32px;font-weight:900;line-height:1.3;margin-top:8px}
+  .cta-band p.l{color:#B8BDC7;margin-top:10px}
+  .cta-btns{display:grid;gap:10px;margin-top:26px;max-width:420px}
+  .cta-btns .btn{width:100%}
+  .cta-band .btn-red{background:var(--red)}.cta-band .btn-red:hover{background:var(--red-dark)}
+  .coupon{background:#fff;color:var(--ink);border-radius:20px;padding:30px 28px;text-align:center;position:relative}
+  .coupon::before,.coupon::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--dark);transform:translateY(-50%)}
+  .coupon::before{left:-13px}.coupon::after{right:-13px}
+  .coupon .t{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.14em}
+  .coupon .v{font-size:46px;font-weight:900;color:var(--navy);line-height:1.15;margin:8px 0 4px;letter-spacing:-.03em}
+  .coupon .d{font-size:15px;font-weight:600}
+  .coupon hr{border:0;border-top:2px dashed var(--line);margin:18px 0 14px}
+  .coupon .s{font-size:13px;color:var(--muted)}
+  .notes{list-style:none;margin-top:14px;font-size:12px;color:#9CA2AD;display:grid;gap:3px;text-align:left}
   .notes li::before{content:"· "}
 
-  /* 성적 향상 배너 */
-  .proof-btn{margin-top:18px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);
-       border-radius:14px;padding:12px 14px;font-weight:800;font-size:15px;width:100%;border:0;cursor:pointer;text-align:left}
-  .proof-btn .em{font-size:22px}
-  .proof-btn .sub{display:block;font-size:12px;font-weight:600;color:var(--muted)}
-  .proof-btn .arr{margin-left:auto;color:var(--red);font-size:18px}
+  /* ── 푸터 ── */
+  footer{background:#0C1428;color:#8D93A0;font-size:13px;padding:36px 0 120px}
+  footer .logo{color:#fff}
+  footer .logo-mark{border-color:#fff}
+  footer .row{margin-top:14px;display:grid;gap:4px}
+  footer b{color:#D5D9E0;font-weight:700;margin-right:6px}
 
-  /* 선생님 */
-  .teachers{display:grid;gap:10px}
-  .tc{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
-  .avatar{flex:none;width:52px;height:52px;border-radius:50%;background:#FDE8E9;color:var(--red);
-       display:grid;place-items:center;font-weight:900;font-size:20px;overflow:hidden}
-  .avatar img{width:100%;height:100%;object-fit:cover}
-  .tc .nm{font-weight:800;font-size:16px}
-  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-  .chip{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--bg);color:var(--ink)}
-  .chip.sub{background:var(--red);color:#fff}
-  .tc .intro{font-size:13px;color:var(--muted);margin-top:5px}
+  /* ── 모바일 하단 바 ── */
+  .bar{display:none}
 
-  /* 팝업 */
-  .modal{position:fixed;inset:0;z-index:50;background:rgba(15,15,20,.55);display:flex;align-items:flex-end;justify-content:center}
-  .sheet{background:#fff;width:100%;max-width:480px;max-height:88vh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;
-       animation:up .28s ease-out}
-  @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-  .sheet-hd{padding:22px 22px 0;position:relative}
+  /* ── 팝업 ── */
+  .modal{position:fixed;inset:0;z-index:50;background:rgba(15,15,20,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+  .sheet{background:#fff;width:100%;max-width:520px;max-height:86vh;border-radius:24px;display:flex;flex-direction:column;animation:up .28s ease-out;overflow:hidden}
+  @keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+  .sheet-hd{padding:24px 24px 0;position:relative}
   .sheet-hd .k{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.06em}
   .sheet-hd h3{font-size:22px;font-weight:900;margin-top:4px;line-height:1.3}
-  .x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);
-       font-size:18px;cursor:pointer;color:var(--ink)}
+  .x{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);font-size:17px;cursor:pointer;color:var(--ink)}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
-  .stat{background:#FFF1F1;border-radius:12px;padding:10px 6px;text-align:center}
-  .stat b{display:block;font-size:22px;font-weight:900;color:var(--red);line-height:1.2}
+  .stat{background:var(--navy-soft);border-radius:12px;padding:10px 6px;text-align:center}
+  .stat b{display:block;font-size:22px;font-weight:900;color:var(--navy);line-height:1.2}
   .stat span{font-size:11px;color:var(--muted);font-weight:700}
-  .tabs{display:flex;gap:6px;margin-top:16px;border-bottom:1px solid var(--line)}
-  .tab{flex:1;padding:10px 0;border:0;background:none;font-size:15px;font-weight:800;color:var(--muted);cursor:pointer;
-       border-bottom:3px solid transparent;margin-bottom:-1px}
+  .tabs{display:flex;margin-top:16px;border-bottom:1px solid var(--line)}
+  .tab{flex:1;padding:11px 0;border:0;background:none;font-size:15px;font-weight:800;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
   .tab.on{color:var(--ink);border-color:var(--red)}
-  .sheet-bd{overflow-y:auto;padding:12px 22px 8px;-webkit-overflow-scrolling:touch}
-  .row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .sheet-bd{overflow-y:auto;padding:6px 24px;-webkit-overflow-scrolling:touch}
+  .row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
   .row:last-child{border-bottom:0}
   .row .who{flex:1;min-width:0}
   .row .meta{font-size:12px;color:var(--muted);font-weight:600}
@@ -117,95 +205,222 @@
   .row .sc{text-align:right;flex:none}
   .row .sc .s{font-size:15px;font-weight:800;white-space:nowrap}
   .row .sc .s em{font-style:normal;color:var(--muted);font-weight:600}
-  .delta{display:inline-block;margin-top:2px;font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--red);color:#fff}
-  .delta.keep{background:var(--ink)}
-  .sheet-ft{padding:12px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .row .delta{margin-top:3px}
+  .sheet-ft{padding:12px 24px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
   .sheet-ft p{font-size:11px;color:var(--muted);margin-bottom:10px}
+  .sheet-ft .btn{width:100%}
 
-  footer{padding:24px;text-align:center;font-size:12px;color:var(--muted)}
-
-  /* 하단 고정 바 */
-  .bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
-       background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
-  .bar-in{max-width:448px;margin:0 auto;display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
-  .bar .btn{height:50px;font-size:15px}
-  [hidden]{display:none!important}
+  /* ── 반응형 ── */
+  @media (max-width:900px){
+    .menu{display:none}
+    .nav-cta{margin-left:auto}
+    .hero-body{grid-template-columns:1fr;padding:28px 22px 26px;gap:22px}
+    .hero h1{font-size:34px}
+    .hero-foot{padding:12px 22px}
+    .score-wrap{grid-template-columns:1fr}
+    .score-grid,.teachers,.about,.campus{grid-template-columns:1fr 1fr}
+    .cta-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .in{padding:0 16px}
+    .nav .in{height:58px}
+    .logo span.txt{font-size:13px}
+    .hero{padding-top:16px}
+    .hero h1{font-size:30px}
+    .promo{min-height:0;padding:28px 24px}
+    .promo .big{font-size:60px}
+    .promo h2{font-size:21px}
+    .promo .cap-emoji{font-size:40px;right:18px;top:18px}
+    .hero-btns .btn{flex:1}
+    .sec{padding-top:56px}
+    .sec-hd{flex-direction:column;align-items:flex-start}
+    .sec-hd h2{font-size:24px}
+    .score-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .sc-card{padding:16px}
+    .sc-card .to{font-size:26px}
+    .teachers{grid-template-columns:1fr}
+    .tc{display:grid;grid-template-columns:116px 1fr;align-items:center}
+    .tc .ph{aspect-ratio:auto;height:100%;min-height:132px}
+    .tc .ph .ini{font-size:34px;margin-bottom:0;align-self:center}
+    .tc .ph{place-items:center}
+    .tc .bd{padding:16px 18px}
+    .tc .nm{font-size:18px}
+    .about,.campus{grid-template-columns:1fr}
+    .ab{display:grid;grid-template-columns:48px 1fr;gap:4px 14px;padding:20px}
+    .ab .ic{grid-row:span 2}
+    .ab h3{margin-top:0;font-size:16px}
+    .ab p{margin-top:0}
+    .cta-band{margin-top:56px;padding:48px 0}
+    .statement{padding-top:64px}
+    .statement .big{font-size:40px}
+    .statement .big span{font-size:29px;margin-top:4px}
+    .coupon .v{font-size:36px}
+    .hero-btns .btn{font-size:15px;padding:0 10px}
+    .statement .s1{font-size:14px}
+    .cta-band h2{font-size:26px}
+    .bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+         background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+    .bar-in{display:grid;grid-template-columns:1fr 1.7fr;gap:8px}
+    .bar .btn{height:50px;font-size:15px;padding:0}
+    .modal{align-items:flex-end;padding:0}
+    .sheet{border-radius:24px 24px 0 0;max-height:88vh}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <!-- 1. 상단 -->
-  <header class="hero">
-    <div class="brand"><span class="brand-mark">PA</span>PROVIDENCE ACADEMY</div>
-    <span class="badge">🎓 졸업 축하 이벤트</span>
-    <h1>상담 후 등록하면<br>첫 달 수강료<span class="big">20% 할인</span></h1>
-    <p>졸업을 진심으로 축하합니다.<br>새 학년 준비, 프로비던스 아카데미와 함께 시작하세요.</p>
-    <button class="proof-btn" id="openProof">
-      <span class="em">🏆</span>
-      <span>이번 기말고사 성적 향상 사례<span class="sub">2026학년도 2학기 기말 · 수학 · 과학</span></span>
-      <span class="arr">›</span>
-    </button>
-  </header>
+<div class="topbar">🎓 졸업 축하 이벤트 · 상담 후 등록 시 <b>첫 달 수강료 20% 할인</b></div>
 
-  <!-- 2. 학원 소개 (내용은 학원에 맞게 수정) -->
-  <section>
-    <h2>프로비던스 아카데미는</h2>
-    <ul class="points">
-      <li><span class="n">1</span><span><b>[대상]</b> 초·중·고 ○○ 전문 (예: 중등 영어·수학)</span></li>
-      <li><span class="n">2</span><span><b>[강점]</b> 소수 정예 수업, 개인별 맞춤 관리</span></li>
-      <li><span class="n">3</span><span><b>[편의]</b> 제물포역 인근 3개 관 운영으로 가까운 관에서 수업</span></li>
-    </ul>
-  </section>
-
-  <!-- 선생님 소개 (CONFIG.teachers 에서 수정) -->
-  <section>
-    <h2>선생님 소개</h2>
-    <div class="teachers" id="teacherList"></div>
-  </section>
-
-  <!-- 3. 상담 버튼 -->
-  <section id="consult">
-    <h2>상담 신청</h2>
-    <div class="cta">
-      <a class="btn btn-primary" id="formBtn" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        1분 상담 신청하기
-      </a>
-      <a class="btn btn-kakao" id="kakaoBtn" target="_blank" rel="noopener" hidden>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
-        카카오톡으로 문의하기
-      </a>
-      <a class="btn btn-line" id="callBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-        <span id="callText">전화 상담</span>
-      </a>
+<nav class="nav">
+  <div class="in">
+    <a class="logo" href="#top"><span class="logo-mark">PA</span><span class="txt">PROVIDENCE ACADEMY</span></a>
+    <div class="menu">
+      <a href="#score">성적 향상</a>
+      <a href="#teachers">강사진</a>
+      <a href="#about">학원 소개</a>
+      <a href="#map">오시는 길</a>
     </div>
-    <p class="hint">상담 신청을 남기시면 원장님이 직접 연락드립니다.</p>
-  </section>
+    <a class="nav-cta" href="#consult">상담 신청</a>
+  </div>
+</nav>
 
-  <!-- 4. 오시는 길 -->
-  <section>
-    <h2>오시는 길</h2>
-    <div class="campus" id="campusList"></div>
-  </section>
-
-  <!-- 5. 쿠폰 -->
-  <section>
-    <div class="coupon">
-      <div class="t">GRADUATION COUPON</div>
-      <div class="v">첫 달 20% OFF</div>
-      <div class="d">상담 후 등록 시 첫 달 수강료 할인</div>
-      <div class="s">📱 상담 때 이 화면을 보여주세요</div>
+<main id="top">
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="in">
+      <div class="hero-card">
+        <div class="hero-tabs"><span class="on">졸업 축하 이벤트</span><span>중등부</span><span>고등부</span><span>수학 · 과학</span></div>
+        <div class="hero-body">
+          <div>
+            <div class="eyebrow">CONGRATULATIONS ON YOUR GRADUATION</div>
+            <h1>졸업을 축하합니다!<br>새 학년, <em>프로비던스</em>와<br>함께 시작하세요</h1>
+            <p class="lead">제물포역 인근 3개 관 · 중등부 · 고등부 · 수학 · 과학</p>
+            <div class="tags"><span>#소수정예</span><span>#개인별 맞춤 관리</span><span>#오답 분석</span><span>#내신 대비</span></div>
+            <div class="hero-btns">
+              <a class="btn btn-red" href="#consult">상담 신청하기</a>
+              <button class="btn btn-ghost" data-open-proof>🏆 성적 향상 사례</button>
+            </div>
+          </div>
+          <div class="promo">
+            <span class="cap">GRADUATION EVENT</span>
+            <span class="cap-emoji">🎓</span>
+            <h2>상담 후 등록하면<br>첫 달 수강료</h2>
+            <div class="big">20%<small>할인</small></div>
+            <p>QR로 들어오신 분께 드리는 졸업 축하 혜택이에요.</p>
+          </div>
+        </div>
+        <div class="hero-foot"><span><b>대상</b>중등 · 고등</span><span><b>과목</b>수학 · 과학</span><span><b>위치</b>인천 미추홀구 제물포역 인근 3개 관</span></div>
+      </div>
     </div>
-    <ul class="notes">
-      <li id="periodNote">이벤트 기간: 졸업 시즌 한정</li>
-      <li>신규 등록 원생에 한해 1회 적용됩니다.</li>
-      <li>다른 할인과 중복 적용되지 않습니다.</li>
-    </ul>
   </section>
 
-  <footer>© 프로비던스 아카데미</footer>
+  <!-- 성적 향상 -->
+  <section class="sec" id="score">
+    <div class="in">
+      <div class="sec-hd">
+        <div><div class="k">2026학년도 2학기 기말고사</div><h2>결과로 증명합니다</h2><p>이번 기말고사에서 점수가 오른 학생들이에요.</p></div>
+        <button class="more" data-open-proof>전체 사례 보기 ›</button>
+      </div>
+      <div class="score-wrap">
+        <div class="score-lead">
+          <div class="k">REPORT</div>
+          <h3>이번 시험,<br>이만큼 올랐어요</h3>
+          <div class="stat-list" id="statList"></div>
+          <div class="spacer"></div>
+          <button class="btn btn-white" data-open-proof>전체 보기</button>
+        </div>
+        <div class="score-grid" id="scoreGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 강사진 -->
+  <section class="sec" id="teachers">
+    <div class="in">
+      <div class="sec-hd"><div><div class="k">TEACHERS</div><h2>경험과 실력으로 이끄는<br>프로비던스 강사진</h2></div></div>
+      <div class="teachers" id="teacherList"></div>
+    </div>
+  </section>
+
+  <!-- 학원 소개 (CONFIG.about 에서 수정) -->
+  <section class="sec" id="about">
+    <div class="in">
+      <div class="sec-hd"><div><div class="k">WHY PROVIDENCE</div><h2>프로비던스 아카데미는</h2></div></div>
+      <div class="about" id="aboutList"></div>
+    </div>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section class="sec" id="map">
+    <div class="in">
+      <div class="sec-hd"><div><div class="k">LOCATION</div><h2>오시는 길</h2><p>가까운 관에서 상담 받으실 수 있어요.</p></div></div>
+      <div class="campus" id="campusList"></div>
+    </div>
+  </section>
+
+  <!-- 큰 타이포 -->
+  <section class="statement">
+    <div class="in">
+      <p class="s1">새 학년을 준비하는 가장 확실한 선택</p>
+      <div class="big">PROVIDENCE<span>YOUR NEXT STEP</span></div>
+      <a class="btn btn-red" href="#consult">졸업 혜택으로 상담 받기 ›</a>
+    </div>
+  </section>
+
+  <!-- 상담 + 쿠폰 -->
+  <section class="cta-band" id="consult">
+    <div class="in cta-grid">
+      <div>
+        <div class="k">CONSULTATION</div>
+        <h2>지금 상담 신청하고<br>졸업 혜택 받아가세요</h2>
+        <p class="l">상담 신청을 남기시면 원장님이 직접 연락드립니다.</p>
+        <div class="cta-btns">
+          <a class="btn btn-red" id="formBtn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            1분 상담 신청하기
+          </a>
+          <a class="btn btn-kakao" id="kakaoBtn" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+            카카오톡으로 문의하기
+          </a>
+          <a class="btn btn-outline-w" id="callBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            <span id="callText">전화 상담</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="coupon">
+          <div class="t">GRADUATION COUPON</div>
+          <div class="v">첫 달 20% OFF</div>
+          <div class="d">상담 후 등록 시 첫 달 수강료 할인</div>
+          <hr>
+          <div class="s">📱 상담 때 이 화면을 보여주세요</div>
+        </div>
+        <ul class="notes">
+          <li id="periodNote">이벤트 기간: 졸업 시즌 한정</li>
+          <li>신규 등록 원생에 한해 1회 적용됩니다.</li>
+          <li>다른 할인과 중복 적용되지 않습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="logo"><span class="logo-mark">PA</span>PROVIDENCE ACADEMY</div>
+    <div class="row" id="footInfo"></div>
+    <div class="row" style="margin-top:14px">© 프로비던스 아카데미</div>
+  </div>
+</footer>
+
+<!-- 모바일 하단 고정 바 -->
+<div class="bar">
+  <div class="bar-in">
+    <a class="btn btn-ghost" id="barCall">📞 전화</a>
+    <a class="btn btn-red" href="#consult">상담 신청하기</a>
+  </div>
 </div>
 
 <!-- 성적 향상 팝업 -->
@@ -224,16 +439,8 @@
     <div class="sheet-bd" id="proofList"></div>
     <div class="sheet-ft">
       <p>* 학생 개인정보 보호를 위해 이름 일부를 가렸습니다. 일부 점수는 가채점 기준입니다.</p>
-      <a class="btn btn-primary" href="#consult" id="proofCta">나도 상담 받아보기</a>
+      <a class="btn btn-red" href="#consult" id="proofCta">나도 상담 받아보기</a>
     </div>
-  </div>
-</div>
-
-<!-- 하단 고정 바 -->
-<div class="bar">
-  <div class="bar-in">
-    <a class="btn btn-line" id="barCall">📞 전화</a>
-    <a class="btn btn-primary" href="#consult">상담 신청하기</a>
   </div>
 </div>
 
@@ -246,17 +453,25 @@ const CONFIG = {
   kakaoUrl: "",
   phone: "010-5655-1273",
   period: "이벤트 기간: 졸업 시즌 한정",   // 예: "이벤트 기간: 2027년 2월 28일까지"
+
   campuses: [
-    { name: "본관",  tag: "",       color: "var(--c-main)", addr: "인천 미추홀구 수봉로 41, 성공할인마트 2층", q: "인천 미추홀구 수봉로 41" },
-    { name: "2관",   tag: "최신관", color: "var(--c-2)",    addr: "인천 미추홀구 경인로 131, 2층",             q: "인천 미추홀구 경인로 131" },
-    { name: "3관",   tag: "신관",   color: "var(--c-3)",    addr: "인천 미추홀구 장천로112번길 5, 2층",        q: "인천 미추홀구 장천로112번길 5" },
+    { name: "본관", tag: "",       color: "var(--c-main)", addr: "인천 미추홀구 수봉로 41, 성공할인마트 2층", q: "인천 미추홀구 수봉로 41" },
+    { name: "2관",  tag: "최신관", color: "var(--c-2)",    addr: "인천 미추홀구 경인로 131, 2층",             q: "인천 미추홀구 경인로 131" },
+    { name: "3관",  tag: "신관",   color: "var(--c-3)",    addr: "인천 미추홀구 장천로112번길 5, 2층",        q: "인천 미추홀구 장천로112번길 5" },
   ],
 
-  // 선생님 프로필. photo 에 사진 파일 주소를 넣으면 이니셜 대신 사진이 나옵니다.
+  // 학원 소개 3가지 (학원에 맞게 수정)
+  about: [
+    { icon: "👩‍🏫", title: "소수 정예 수업",     text: "한 명 한 명 눈을 맞추는 소수 정예 수업으로 놓치는 학생이 없게 합니다." },
+    { icon: "📝", title: "시험 후 오답 분석",   text: "시험이 끝나면 바로 오답을 분석하고 학부모 상담으로 다음 시험을 준비합니다." },
+    { icon: "📍", title: "제물포역 인근 3개 관", text: "본관 · 2관 · 3관 중 가까운 관에서 편하게 수업 받을 수 있습니다." },
+  ],
+
+  // 선생님 프로필. photo 에 사진 파일 주소(예: "teacher1.jpg")를 넣으면 이니셜 대신 사진이 나옵니다.
   teachers: [
-    { name: "예지 선생님",  initial: "예지", subjects: ["수학"],        grades: ["중등", "고등"], intro: "한 줄 소개를 입력하세요", photo: "" },
-    { name: "희정 선생님",  initial: "희정", subjects: ["수학"],        grades: ["중등", "고등"], intro: "한 줄 소개를 입력하세요", photo: "" },
-    { name: "○○ 선생님",   initial: "○○",  subjects: ["수학", "과학"], grades: ["중등", "고등"], intro: "한 줄 소개를 입력하세요", photo: "" },
+    { name: "예지 선생님", initial: "예지", subjects: ["수학"],        grades: ["중등", "고등"], intro: "한 줄 소개를 입력하세요", photo: "", bg: "linear-gradient(160deg,#3E5F99,#1B2B4B)" },
+    { name: "희정 선생님", initial: "희정", subjects: ["수학"],        grades: ["중등", "고등"], intro: "한 줄 소개를 입력하세요", photo: "", bg: "linear-gradient(160deg,#6A86BC,#2E4778)" },
+    { name: "○○ 선생님",  initial: "○○",  subjects: ["수학", "과학"], grades: ["중등", "고등"], intro: "한 줄 소개를 입력하세요", photo: "", bg: "linear-gradient(160deg,#8A9CC2,#43557D)" },
   ],
 
   // 성적 향상 사례 (이름은 반드시 가운데 글자를 ○ 로 가려서 입력)
@@ -299,82 +514,93 @@ const CONFIG = {
     ["황○은","고1","인일여고","과학",73,87.9,"○○T"],
     ["이○효","고1","인성여고","과학",83.2,87.5,"○○T"],
   ],
+  highlightCount: 6, // 본문에 보여줄 사례 수 (나머지는 '전체 보기' 팝업)
   autoPopup: true,   // 페이지를 열면 팝업 자동 표시 (한 번만)
 };
 /* ================================== */
 
-const tel = "tel:" + CONFIG.phone.replace(/-/g, "");
-document.getElementById("formBtn").href = CONFIG.formUrl;
-document.getElementById("callBtn").href = tel;
-document.getElementById("barCall").href = tel;
-document.getElementById("callText").textContent = "전화 상담 " + CONFIG.phone;
-document.getElementById("periodNote").textContent = CONFIG.period;
-if (CONFIG.kakaoUrl) {
-  const k = document.getElementById("kakaoBtn");
-  k.href = CONFIG.kakaoUrl; k.hidden = false;
-}
-const list = document.getElementById("campusList");
-CONFIG.campuses.forEach(c => {
-  const el = document.createElement("div");
-  el.className = "c";
-  el.innerHTML =
-    `<span class="dot" style="background:${c.color}"></span>
-     <div class="info">
-       <div class="name">${c.name}${c.tag ? `<small>${c.tag}</small>` : ""}</div>
-       <div class="addr">${c.addr}</div>
-     </div>
-     <a class="go" target="_blank" rel="noopener"
-        href="https://map.naver.com/p/search/${encodeURIComponent(c.q)}">길찾기</a>`;
-  list.appendChild(el);
-});
-
-/* 선생님 */
+const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
-const tl = document.getElementById("teacherList");
-CONFIG.teachers.forEach(t => {
-  const el = document.createElement("div");
-  el.className = "tc";
-  el.innerHTML =
-    `<div class="avatar">${t.photo ? `<img src="${esc(t.photo)}" alt="">` : esc(t.initial)}</div>
-     <div>
+const fmt = n => Number.isInteger(n) ? n : n.toFixed(1);
+
+/* 연락처 · 링크 */
+const tel = "tel:" + CONFIG.phone.replace(/-/g, "");
+$("formBtn").href = CONFIG.formUrl;
+$("callBtn").href = tel; $("barCall").href = tel;
+$("callText").textContent = "전화 상담 " + CONFIG.phone;
+$("periodNote").textContent = CONFIG.period;
+if (CONFIG.kakaoUrl) { $("kakaoBtn").href = CONFIG.kakaoUrl; $("kakaoBtn").hidden = false; }
+$("footInfo").innerHTML = `<div><b>상담 문의</b>${esc(CONFIG.phone)}</div>` +
+  CONFIG.campuses.map(c => `<div><b>${esc(c.name)}</b>${esc(c.addr)}</div>`).join("");
+
+/* 학원 소개 */
+$("aboutList").innerHTML = CONFIG.about.map(a =>
+  `<div class="ab"><div class="ic">${a.icon}</div><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></div>`).join("");
+
+/* 오시는 길 */
+$("campusList").innerHTML = CONFIG.campuses.map(c =>
+  `<div class="c">
+     <div class="top"><span class="dot" style="background:${c.color}"></span><span class="name">${esc(c.name)}</span>${c.tag ? `<span class="tag">${esc(c.tag)}</span>` : ""}</div>
+     <div class="addr">${esc(c.addr)}</div>
+     <a class="go" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${encodeURIComponent(c.q)}">📍 네이버지도 길찾기</a>
+   </div>`).join("");
+
+/* 강사진 */
+const person = `<svg viewBox="0 0 100 80" fill="#fff"><circle cx="50" cy="26" r="20"/><path d="M8 80c0-24 19-36 42-36s42 12 42 36z"/></svg>`;
+$("teacherList").innerHTML = CONFIG.teachers.map(t =>
+  `<div class="tc">
+     <div class="ph" style="background:${t.bg}">${t.photo ? `<img src="${esc(t.photo)}" alt="${esc(t.name)}">` : `${person}<span class="ini">${esc(t.initial)}</span>`}</div>
+     <div class="bd">
        <div class="nm">${esc(t.name)}</div>
        <div class="chips">${t.subjects.map(s=>`<span class="chip sub">${esc(s)}</span>`).join("")}${t.grades.map(g=>`<span class="chip">${esc(g)}</span>`).join("")}</div>
        ${t.intro ? `<div class="intro">${esc(t.intro)}</div>` : ""}
-     </div>`;
-  tl.appendChild(el);
-});
+     </div>
+   </div>`).join("");
 
-/* 성적 향상 팝업: 점수가 오른 학생만 */
+/* 성적 향상: 점수가 오른 학생만 */
 const R = CONFIG.results
   .map(([name,grade,school,subj,before,after,teacher]) => ({name,grade,school,subj,before,after,teacher,d:+(after-before).toFixed(1)}))
   .filter(r => typeof r.before === "number" && r.after > r.before)
   .sort((a,b) => b.d - a.d);
-const fmt = n => Number.isInteger(n) ? n : n.toFixed(1);
-const hundred = new Set(R.filter(r=>r.after===100).map(r=>r.name+r.school)).size;
-document.getElementById("stats").innerHTML =
-  `<div class="stat"><b>${new Set(R.map(r=>r.name+r.school)).size}명</b><span>성적 향상</span></div>
-   <div class="stat"><b>${hundred}명</b><span>100점 달성</span></div>
-   <div class="stat"><b>+${fmt(Math.max(...R.map(r=>r.d)))}</b><span>최대 상승 점수</span></div>`;
+const nUp = new Set(R.map(r=>r.name+r.school)).size;
+const n100 = new Set(R.filter(r=>r.after===100).map(r=>r.name+r.school)).size;
+const maxD = fmt(Math.max(...R.map(r=>r.d)));
+$("statList").innerHTML =
+  `<div><span>성적 향상</span><b>${nUp}명</b></div>
+   <div><span>100점 달성</span><b class="r">${n100}명</b></div>
+   <div><span>최대 상승</span><b>+${maxD}점</b></div>`;
+$("stats").innerHTML =
+  `<div class="stat"><b>${nUp}명</b><span>성적 향상</span></div>
+   <div class="stat"><b>${n100}명</b><span>100점 달성</span></div>
+   <div class="stat"><b>+${maxD}</b><span>최대 상승 점수</span></div>`;
+const badge = r => `<span class="delta">${r.after===100 ? "100점! " : ""}+${fmt(r.d)}</span>`;
+$("scoreGrid").innerHTML = R.slice(0, CONFIG.highlightCount).map(r =>
+  `<div class="sc-card">
+     <div class="meta">${esc(r.grade)} · ${esc(r.school)} · ${esc(r.subj)}</div>
+     <div class="nm">${esc(r.name)}<small>${esc(r.teacher)}</small></div>
+     <div class="sc"><div><div class="from">${fmt(r.before)}점 →</div><div class="to">${fmt(r.after)}</div></div>${badge(r)}</div>
+   </div>`).join("");
+
 function renderProof(lv){
-  document.getElementById("proofList").innerHTML = R
+  $("proofList").innerHTML = R
     .filter(r => r.grade.startsWith(lv === "중등" ? "중" : "고"))
     .map(r => `<div class="row">
        <div class="who"><div class="meta">${esc(r.grade)} · ${esc(r.school)} · ${esc(r.subj)}</div>
          <div class="nm">${esc(r.name)}<small>${esc(r.teacher)}</small></div></div>
-       <div class="sc"><div class="s"><em>${fmt(r.before)} →</em> ${fmt(r.after)}</div>
-         <span class="delta">${r.after===100 ? "100점! " : ""}+${fmt(r.d)}</span></div>
+       <div class="sc"><div class="s"><em>${fmt(r.before)} →</em> ${fmt(r.after)}</div>${badge(r)}</div>
      </div>`).join("");
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.lv === lv));
-  document.getElementById("proofList").scrollTop = 0;
+  $("proofList").scrollTop = 0;
 }
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => renderProof(b.dataset.lv));
 renderProof("중등");
-const modal = document.getElementById("proof");
+
+const modal = $("proof");
 const openProof = () => { modal.hidden = false; document.body.style.overflow = "hidden"; };
 const closeProof = () => { modal.hidden = true; document.body.style.overflow = ""; };
-document.getElementById("openProof").onclick = openProof;
-document.getElementById("closeProof").onclick = closeProof;
-document.getElementById("proofCta").onclick = closeProof;
+document.querySelectorAll("[data-open-proof]").forEach(b => b.onclick = openProof);
+$("closeProof").onclick = closeProof;
+$("proofCta").onclick = closeProof;
 modal.onclick = e => { if (e.target === modal) closeProof(); };
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeProof(); });
 if (CONFIG.autoPopup && !sessionStorage.getItem("proofSeen")) {
