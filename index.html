@@ -150,6 +150,17 @@
   .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);background:#fff}
   .bad{border-color:var(--red)!important}
   .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .chips{border:0;padding:0;margin:0;min-width:0}
+  .chips legend{padding:0;margin-bottom:6px}
+  .chip-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .chip{position:relative;display:block}
+  .chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .chip span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 8px;border:1px solid var(--line-2);border-radius:4px;background:var(--paper);
+    font-size:16px;font-weight:500;color:var(--ink);user-select:none;-webkit-user-select:none;transition:background .15s,border-color .15s}
+  .chip input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+  .chip input:checked + span::before{content:"✓";font-size:14px}
+  .chip input:focus-visible + span{outline:2px solid var(--navy);outline-offset:2px}
+  .chips.bad .chip span{border-color:var(--red)}
   .hp{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none}
   .agree{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .agree label{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer}
@@ -346,14 +357,19 @@
               <label class="field">학생 이름<input name="name" maxlength="20" autocomplete="off" placeholder="홍길동"></label>
               <label class="field">학부모 연락처<input name="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"></label>
             </div>
-            <div class="f2">
-              <label class="field">새 학년
-                <select name="grade"><option value="">선택</option><option>초등</option><option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option></select>
-              </label>
-              <label class="field">관심 과목
-                <select name="subject"><option>영어</option><option>수학</option><option>국어</option><option>과학</option><option>사회</option><option>여러 과목</option></select>
-              </label>
-            </div>
+            <label class="field">새 학년
+              <select name="grade"><option value="">선택</option><option>초등</option><option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option></select>
+            </label>
+            <fieldset class="field chips" id="subjectBox">
+              <legend>관심 과목 <small>(여러 개 선택 가능)</small></legend>
+              <div class="chip-list">
+                <label class="chip"><input type="checkbox" name="subject" value="영어"><span>영어</span></label>
+                <label class="chip"><input type="checkbox" name="subject" value="수학"><span>수학</span></label>
+                <label class="chip"><input type="checkbox" name="subject" value="국어"><span>국어</span></label>
+                <label class="chip"><input type="checkbox" name="subject" value="과학"><span>과학</span></label>
+                <label class="chip"><input type="checkbox" name="subject" value="사회"><span>사회</span></label>
+              </div>
+            </fieldset>
             <label class="field"><span>문의 내용 <small>(선택)</small></span><textarea name="message" rows="3" maxlength="500" placeholder="궁금한 점이나 상담 희망 시간을 남겨주세요."></textarea></label>
             <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="agree">
@@ -649,6 +665,11 @@ form.phone.addEventListener("input", e => {
   e.target.value = d.length < 4 ? d : d.length < 8 ? d.replace(/(\d{3})(\d+)/, "$1-$2")
     : d.replace(/(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3").replace(/(\d{3})(\d{4})(\d{1,3})$/, "$1-$2-$3");
 });
+const subjectChecks = [...form.querySelectorAll('input[name="subject"]')];
+const SUBJECT_MSG = "관심 과목을 하나 이상 선택해 주세요";
+subjectChecks.forEach(c => c.addEventListener("change", () => {
+  if (subjectChecks.some(x => x.checked)) { $("subjectBox").classList.remove("bad"); if (msg.textContent === SUBJECT_MSG) msg.textContent = ""; }
+}));
 const from = new URLSearchParams(location.search).get("from");
 form.addEventListener("submit", async e => {
   e.preventDefault();
@@ -659,6 +680,9 @@ form.addEventListener("submit", async e => {
   if (!f.name.trim()) return fail(form.name, "학생 이름을 입력해 주세요.");
   if (!/^01\d{8,9}$/.test(f.phone.replace(/\D/g, ""))) return fail(form.phone, "휴대폰 번호를 확인해 주세요.");
   if (!f.grade) return fail(form.grade, "학년을 선택해 주세요.");
+  const subjects = subjectChecks.filter(c => c.checked).map(c => c.value);
+  if (!subjects.length) { $("subjectBox").classList.add("bad"); subjectChecks[0].focus(); msg.textContent = SUBJECT_MSG; return; }
+  f.subject = subjects.join(", ");
   if (!form.consent.checked) return fail(null, "개인정보 수집·이용에 동의해 주세요.");
   if (!CONFIG.apiUrl) return fail(null, "온라인 신청 준비 중이에요. 전화로 문의해 주세요: " + CONFIG.phone);
   const btn = $("submitBtn"); btn.disabled = true; btn.textContent = "접수 중…";
